@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management | AgriTrack Farm Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --agri-green: #38761d;
+            --agri-dark-green: #274e13;
+            --agri-yellow: #f1c232;
+            --sidebar-width: 250px;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+        }
+        
+        /* Reused Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            background-color: var(--agri-dark-green);
+            color: white;
+            padding-top: 20px;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+            z-index: 1000;
+        }
+        .sidebar .nav-link {
+            color: #d9e8c4;
+            padding: 10px 20px;
+            font-weight: 500;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .sidebar .nav-link:hover {
+            background-color: var(--agri-green);
+            color: white;
+        }
+        .sidebar .nav-link.active {
+            background-color: var(--agri-green);
+            color: var(--agri-yellow);
+            border-left: 5px solid var(--agri-yellow);
+            padding-left: 15px;
+        }
+        .sidebar .app-logo {
+            padding: 0 20px 20px 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--agri-yellow);
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+            padding-top: 70px;
+        }
+
+        .navbar-top {
+            position: fixed;
+            top: 0;
+            left: var(--sidebar-width);
+            right: 0;
+            height: 50px;
+            background-color: white;
+            border-bottom: 1px solid #ddd;
+            z-index: 999;
+            padding: 0 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--agri-dark-green) !important;
+            border-color: #dee2e6 #dee2e6 white !important;
+            font-weight: bold;
+        }
+        .btn-agri-green {
+            background-color: var(--agri-green);
+            color: white;
+        }
+        .btn-agri-green:hover {
+            background-color: var(--agri-dark-green);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="app-logo">
+            <i class="fas fa-leaf me-1"></i> AgriTrack
+        </div>
+        
+        <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link" href="user_dashboard.html"><i class="fas fa-tachometer-alt me-2"></i> Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="user_fields.html"><i class="fas fa-tractor me-2"></i> Fields & Crops</a></li>
+            <li class="nav-item"><a class="nav-link" href="user_livestock.html"><i class="fas fa-cow me-2"></i> Livestock</a></li>
+            <li class="nav-item"><a class="nav-link" href="user_equipment.html"><i class="fas fa-cogs me-2"></i> Equipment</a></li>
+            <li class="nav-item"><a class="nav-link active" href="user_inventory.html"><i class="fas fa-boxes me-2"></i> Inventory</a></li>
+            <li class="nav-item"><a class="nav-link" href="user_finance.html"><i class="fas fa-dollar-sign me-2"></i> Finance</a></li>
+            <li class="nav-item"><a class="nav-link" href="user_labor.html"><i class="fas fa-users me-2"></i> Labor</a></li>
+            <li class="nav-item"><a class="nav-link" href="user_reporting.html"><i class="fas fa-chart-line me-2"></i> Reporting</a></li>
+        </ul>
+
+        <div class="mt-auto p-3 border-top border-secondary">
+            <a class="nav-link" href="user_settings.html"><i class="fas fa-user-circle me-2"></i> Settings & Profile</a>
+            <a class="nav-link" href="login.html"><i class="fas fa-sign-out-alt me-2"></i> Logout</a>
+        </div>
+    </div>
+
+    <nav class="navbar-top d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 text-dark fw-bold">Inventory Management</h5>
+        <div class="d-flex align-items-center">
+            <button class="btn btn-outline-secondary btn-sm me-3" type="button"><i class="fas fa-bell"></i><span class="badge bg-danger ms-1">3</span></button>
+            <span class="text-muted small">Welcome, [User Name]</span>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="fw-bold text-dark"><i class="fas fa-boxes me-2"></i> Stock & Storage Overview</h1>
+            <div class="dropdown">
+                <button class="btn btn-agri-green dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fas fa-plus me-1"></i> New Inventory Action...
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#adjustStockModal">Add/Deduct Stock</a></li>
+                    <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#recordHarvestModal">Record Harvest</a></li>
+                    <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#addLocationModal">Add Storage Location</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <ul class="nav nav-tabs mb-3" id="inventoryTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="input-tab" data-bs-toggle="tab" data-bs-target="#input-view" type="button" role="tab" aria-controls="input-view" aria-selected="true"><i class="fas fa-seedling me-1"></i> Input Stock (Seeds, Chemicals, Feed)</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="output-tab" data-bs-toggle="tab" data-bs-target="#output-view" type="button" role="tab" aria-controls="output-view" aria-selected="false"><i class="fas fa-warehouse me-1"></i> Harvested Output (Grain, Produce)</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="locations-tab" data-bs-toggle="tab" data-bs-target="#locations-view" type="button" role="tab" aria-controls="locations-view" aria-selected="false"><i class="fas fa-map-marker-alt me-1"></i> Storage Locations</button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="inventoryTabsContent">
+
+            <div class="tab-pane fade show active" id="input-view" role="tabpanel" aria-labelledby="input-tab">
+                <div class="card shadow-sm p-3">
+                    <h4 class="mb-3" style="color: var(--agri-dark-green);"><i class="fas fa-flask me-2"></i> Master Input Inventory</h4>
+                    <p class="text-danger fw-bold"><i class="fas fa-bell me-1"></i> 3 low stock alerts active (Corn Seed, Hay Bales, Glyphosate).</p>
+                    
+                    <table class="table table-striped table-hover small">
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Current Stock</th>
+                                <th>Location</th>
+                                <th>Avg. Cost/Unit</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>**Corn Seed (X32)**</td>
+                                <td>Seed</td>
+                                <td>**20 Bags**</td>
+                                <td>Seed Shed 1</td>
+                                <td>$250.00</td>
+                                <td class="text-danger fw-bold">Low Stock (Min: 25)</td>
+                            </tr>
+                            <tr>
+                                <td>Urea (46-0-0)</td>
+                                <td>Fertilizer</td>
+                                <td>15 Tonnes</td>
+                                <td>Fert. Bay 2</td>
+                                <td>$400.00</td>
+                                <td class="text-success fw-bold">OK</td>
+                            </tr>
+                            <tr>
+                                <td>Glyphosate 4L</td>
+                                <td>Chemical</td>
+                                <td>40 Gallons</td>
+                                <td>Chem Storage</td>
+                                <td>$35.00</td>
+                                <td class="text-warning fw-bold">Reorder Soon (Min: 50)</td>
+                            </tr>
+                            <tr>
+                                <td>Hay Bales (Alfalfa)</td>
+                                <td>Feed</td>
+                                <td>50 Bales</td>
+                                <td>Barn 3</td>
+                                <td>$12.00</td>
+                                <td class="text-danger fw-bold">Low Stock (Min: 100)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="btn btn-agri-green mt-3 w-auto" data-bs-toggle="modal" data-bs-target="#adjustStockModal"><i class="fas fa-edit me-1"></i> Adjust Stock Levels / Record Use</button>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="output-view" role="tabpanel" aria-labelledby="output-tab">
+                <div class="card shadow-sm p-3">
+                    <h4 class="mb-3" style="color: var(--agri-dark-green);"><i class="fas fa-truck-loading me-2"></i> Harvested Product Inventory</h4>
+                    <p class="text-muted">Current Inventory Value (Based on current market price): **$185,000**</p>
+                    
+                    <table class="table table-striped table-hover small">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Quantity Available</th>
+                                <th>Unit</th>
+                                <th>Storage Location</th>
+                                <th>Date Harvested</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>**Corn Grain**</td>
+                                <td>15,000</td>
+                                <td>Bushels</td>
+                                <td>Grain Silo A</td>
+                                <td>2025-10-15</td>
+                                <td><button class="btn btn-sm btn-outline-primary">Record Sale</button></td>
+                            </tr>
+                            <tr>
+                                <td>Soybeans</td>
+                                <td>8,500</td>
+                                <td>Bushels</td>
+                                <td>Grain Silo B</td>
+                                <td>2025-11-05</td>
+                                <td><button class="btn btn-sm btn-outline-primary">Record Sale</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="btn btn-agri-green mt-3 w-auto" data-bs-toggle="modal" data-bs-target="#recordHarvestModal"><i class="fas fa-cloud-sun-rain me-1"></i> Record New Harvest</button>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="locations-view" role="tabpanel" aria-labelledby="locations-tab">
+                <div class="card shadow-sm p-4">
+                    <h4 class="mb-3" style="color: var(--agri-dark-green);"><i class="fas fa-th me-2"></i> Physical Storage Locations</h4>
+                    <p class="text-muted">Map items to their exact storage place for quick retrieval and tracking.</p>
+                    <table class="table table-bordered table-sm">
+                        <thead class="bg-light">
+                            <tr>
+                                <th>Location Name</th>
+                                <th>Capacity</th>
+                                <th>Current Usage</th>
+                                <th>Type</th>
+                                <th>Items Stored</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>**Grain Silo A**</td>
+                                <td>20,000 Bu</td>
+                                <td class="bg-success bg-opacity-25">75% Full</td>
+                                <td>Grain</td>
+                                <td>Corn Grain</td>
+                            </tr>
+                            <tr>
+                                <td>Fert. Bay 2</td>
+                                <td>25 Tonnes</td>
+                                <td>60% Full</td>
+                                <td>Input (Bulk)</td>
+                                <td>Urea, DAP</td>
+                            </tr>
+                            <tr>
+                                <td>Chem Storage</td>
+                                <td>500 Gal</td>
+                                <td class="bg-warning bg-opacity-25">35% Full</td>
+                                <td>Input (Liquid)</td>
+                                <td>Glyphosate, Fungicides</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="btn btn-agri-green mt-3 w-auto" data-bs-toggle="modal" data-bs-target="#addLocationModal"><i class="fas fa-plus me-1"></i> Add New Storage Location</button>
+                </div>
+            </div>
+
+        </div> </div>
+
+    <div class="modal fade" id="adjustStockModal" tabindex="-1" aria-labelledby="adjustStockModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form onsubmit="event.preventDefault(); alert('Input Stock Adjustment Logged!'); $('#adjustStockModal').modal('hide');">
+                    <div class="modal-header bg-agri-green text-white" style="background-color: var(--agri-green);">
+                        <h5 class="modal-title" id="adjustStockModalLabel"><i class="fas fa-arrows-alt-h me-2"></i> Adjust Input Stock</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="adjustProduct" class="form-label">Product</label>
+                            <input type="text" id="adjustProduct" class="form-control" required placeholder="E.g., Corn Seed (X32), Urea">
+                        </div>
+                        <div class="mb-3">
+                            <label for="adjustmentType" class="form-label">Action Type</label>
+                            <select id="adjustmentType" class="form-select" required>
+                                <option value="add">Received New Stock (Purchase)</option>
+                                <option value="deduct">Deducted Stock (Used/Lost)</option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="adjustQuantity" class="form-label">Quantity</label>
+                                <input type="number" id="adjustQuantity" class="form-control" min="1" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="adjustUnit" class="form-label">Unit</label>
+                                <input type="text" id="adjustUnit" class="form-control" required placeholder="Bags, Tonnes, Gallons">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="adjustLocation" class="form-label">New/Current Storage Location</label>
+                            <input type="text" id="adjustLocation" class="form-control" placeholder="E.g., Seed Shed 1">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-agri-green">Confirm Adjustment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="recordHarvestModal" tabindex="-1" aria-labelledby="recordHarvestModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form onsubmit="event.preventDefault(); alert('Harvest Recorded!'); $('#recordHarvestModal').modal('hide');">
+                    <div class="modal-header bg-info text-white">
+                        <h5 class="modal-title" id="recordHarvestModalLabel"><i class="fas fa-seed-starter me-2"></i> Record New Harvest Yield</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="harvestField" class="form-label">Field Harvested</label>
+                            <select id="harvestField" class="form-select" required>
+                                <option>Field 1 (Corn)</option>
+                                <option>Field 2 (Soybeans)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="harvestProduct" class="form-label">Product</label>
+                            <input type="text" id="harvestProduct" class="form-control" required placeholder="E.g., Corn Grain, Winter Wheat">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="harvestQuantity" class="form-label">Total Quantity</label>
+                                <input type="number" id="harvestQuantity" class="form-control" min="0" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="harvestUnit" class="form-label">Unit</label>
+                                <input type="text" id="harvestUnit" class="form-control" required placeholder="Bushels, Tonnes, Pounds">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="storageLocation" class="form-label">Initial Storage Location</label>
+                            <input type="text" id="storageLocation" class="form-control" required placeholder="E.g., Grain Silo A">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-info">Save Harvest</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="addLocationModal" tabindex="-1" aria-labelledby="addLocationModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form onsubmit="event.preventDefault(); alert('Storage Location Added!'); $('#addLocationModal').modal('hide');">
+                    <div class="modal-header bg-warning text-dark">
+                        <h5 class="modal-title" id="addLocationModalLabel"><i class="fas fa-warehouse me-2"></i> Add New Storage Location</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="locationName" class="form-label">Location Name</label>
+                            <input type="text" id="locationName" class="form-control" required placeholder="E.g., Grain Silo C, Barn 4, Seed Shed 2">
+                        </div>
+                        <div class="mb-3">
+                            <label for="locationType" class="form-label">Type/Purpose</label>
+                            <select id="locationType" class="form-select" required>
+                                <option>Grain Storage</option>
+                                <option>Input Storage (Seed/Chemical)</option>
+                                <option>Feed Storage</option>
+                                <option>General Warehouse</option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="locationCapacity" class="form-label">Capacity Value</label>
+                                <input type="number" id="locationCapacity" class="form-control" min="0" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="capacityUnit" class="form-label">Capacity Unit</label>
+                                <input type="text" id="capacityUnit" class="form-control" placeholder="Bu, Tonnes, Pallets, ft²">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-warning">Save Location</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+</html>

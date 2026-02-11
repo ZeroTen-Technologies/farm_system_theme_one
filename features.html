@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features & Modules | AgriTrack Farm Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --agri-green: #38761d;
+            --agri-dark-green: #274e13;
+            --agri-brown: #664e2a;
+            --agri-yellow: #f1c232;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; }
+        
+        /* Navigation Bar Styling */
+        .navbar {
+            background-color: var(--agri-dark-green) !important;
+        }
+        .btn-cta-primary {
+            background-color: var(--agri-yellow);
+            border-color: var(--agri-yellow);
+            color: var(--agri-dark-green);
+            font-weight: bold;
+        }
+        .btn-cta-primary:hover {
+            background-color: #ffd966;
+            border-color: #ffd966;
+        }
+
+        /* Feature Section Styling */
+        .feature-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+        .feature-box h3 {
+            border-bottom: 2px solid var(--agri-green);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: var(--agri-dark-green);
+        }
+        .module-icon {
+            font-size: 3rem;
+            color: var(--agri-green);
+        }
+        
+        /* Footer Styling (UNIFIED) */
+        footer {
+            background-color: var(--agri-dark-green);
+            color: white; 
+        }
+        footer a {
+            color: #d9e8c4 !important; 
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: white !important; 
+        }
+        footer .text-muted {
+             color: #a0a0a0 !important; 
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="home.html">AgriTrack</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="features.html">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex">
+                    <a href="login.html" class="btn btn-outline-light me-2"><i class="fas fa-sign-in-alt me-1"></i> Login</a>
+                    <a href="signup.html" class="btn btn-cta-primary"><i class="fas fa-user-plus me-1"></i> Signup</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-light py-5 text-center">
+        <div class="container">
+            <h1 class="fw-bold display-4" style="color: var(--agri-dark-green);"><i class="fas fa-cogs me-2"></i> Powerful Features, Simple Interface.</h1>
+            <p class="lead text-dark">Explore the core modules that make managing your farm easier and more profitable.</p>
+        </div>
+    </header>
+
+    <main class="container py-5">
+        
+        <section id="crop" class="row align-items-center g-5 feature-box">
+            <div class="col-lg-6">
+                <i class="fas fa-seedling module-icon mb-3"></i>
+                <h3 class="fw-bold">Crop & Field Management</h3>
+                <p class="lead">Plan, track, and analyze every inch of your field and every stage of your crop cycle for maximum yield optimization.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-map-marked-alt me-2 text-success"></i> **Field Mapping:** Define and categorize fields with geo-location.</li>
+                    <li><i class="fas fa-calendar-alt me-2 text-success"></i> **Task Scheduling:** Assign planting, spraying, and harvesting tasks to staff.</li>
+                    <li><i class="fas fa-water me-2 text-success"></i> **Input Tracking:** Log fertilizer, pesticide, and irrigation usage per field.</li>
+                    <li><i class="fas fa-chart-bar me-2 text-success"></i> **Yield Analysis:** Compare actual harvest data against forecasts and historical trends.</li>
+                </ul>
+                <a href="signup.html" class="btn btn-sm btn-outline-success">Start Crop Planning Today</a>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://picsum.photos/id/201/700/450" alt="Aerial view of perfectly mapped crop fields" class="img-fluid rounded shadow-lg">
+            </div>
+        </section>
+
+        <section id="inventory" class="row align-items-center flex-lg-row-reverse g-5 feature-box">
+            <div class="col-lg-6">
+                <i class="fas fa-truck-monster module-icon mb-3" style="color: var(--agri-brown);"></i>
+                <h3 class="fw-bold">Equipment & Inventory</h3>
+                <p class="lead">Keep your machinery running smoothly and ensure you always have the right supplies at the right time.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-wrench me-2 text-success"></i> **Maintenance Logs:** Track service history, mileage, and repair costs for every asset.</li>
+                    <li><i class="fas fa-database me-2 text-success"></i> **Stock Management:** Real-time inventory of seeds, fuel, chemicals, and spare parts.</li>
+                    <li><i class="fas fa-exclamation-triangle me-2 text-success"></i> **Alerts:** Receive automated notifications for overdue maintenance or low stock levels.</li>
+                    <li><i class="fas fa-clipboard-list me-2 text-success"></i> **Usage Tracking:** Attribute equipment time and fuel usage directly to field tasks.</li>
+                </ul>
+                <a href="signup.html" class="btn btn-sm btn-outline-brown" style="background-color: var(--agri-brown); color: white;">Manage Your Assets</a>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://picsum.photos/id/431/700/450" alt="Tractor engine bay being serviced" class="img-fluid rounded shadow-lg">
+            </div>
+        </section>
+
+        <section id="finance" class="row align-items-center g-5 feature-box">
+            <div class="col-lg-6">
+                 <i class="fas fa-dollar-sign module-icon mb-3" style="color: var(--agri-yellow);"></i>
+                <h3 class="fw-bold">Finance & Reporting</h3>
+                <p class="lead">Gain a complete financial picture of your operation, moving beyond basic accounting to true profitability analysis.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-calculator me-2 text-success"></i> **Cost Accounting:** Assign input and labor costs directly to specific crops or fields.</li>
+                    <li><i class="fas fa-file-invoice-dollar me-2 text-success"></i> **Invoice Management:** Track expenses, sales, and generate vendor reports.</li>
+                    <li><i class="fas fa-chart-line me-2 text-success"></i> **Profitability Dashboard:** Visualize Net Profit per Acre, per Crop, and per Field.</li>
+                    <li><i class="fas fa-cloud-upload-alt me-2 text-success"></i> **Export & Integration:** Seamless export for tax reporting or integration with existing accounting software.</li>
+                </ul>
+                <a href="signup.html" class="btn btn-sm btn-cta-primary">See Profitability in Action</a>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://picsum.photos/id/10/700/450" alt="Financial dashboard showing graphs" class="img-fluid rounded shadow-lg">
+            </div>
+        </section>
+        
+        <section id="livestock" class="row align-items-center flex-lg-row-reverse g-5 feature-box">
+            <div class="col-lg-6">
+                <i class="fas fa-cow module-icon mb-3" style="color: var(--agri-green);"></i>
+                <h3 class="fw-bold">Livestock Management (Pro Plan)</h3>
+                <p class="lead">For mixed operations, track herd health, breeding cycles, and feeding records efficiently.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-clipboard-check me-2 text-success"></i> **Health Records:** Maintain vaccination, treatment, and veterinary visit logs.</li>
+                    <li><i class="fas fa-dna me-2 text-success"></i> **Breeding & Offspring:** Monitor gestation periods, track lineage, and plan future herd size.</li>
+                    <li><i class="fas fa-drumstick-bite me-2 text-success"></i> **Feed Tracking:** Log feed types, quantities, and costs attributed to animal groups.</li>
+                    <li><i class="fas fa-tags me-2 text-success"></i> **Asset Identification:** Easily track individual animals using tag or microchip IDs.</li>
+                </ul>
+                <a href="pricing.html" class="btn btn-sm btn-outline-primary">View Plans with Livestock</a>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://picsum.photos/id/1060/700/450" alt="Cattle grazing on a pasture" class="img-fluid rounded shadow-lg">
+            </div>
+        </section>
+
+    </main>
+
+    <section class="bg-primary py-5 text-center" style="background-color: var(--agri-green) !important; color: white;">
+        <div class="container">
+            <h2 class="fw-bold mb-3">Ready to Consolidate Your Farm Data?</h2>
+            <p class="lead mb-4">See how AgriTrack can centralize your records and boost your efficiency.</p>
+            <a href="signup.html" class="btn btn-cta-primary btn-lg shadow-lg">Start Your Free Trial Now</a>
+        </div>
+    </section>
+
+    <footer class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold">AgriTrack</h5>
+                    <p>The intelligent farm management platform built for modern agriculture.</p>
+                    <p>
+                        <a href="https://www.facebook.com" target="_blank" class="me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="https://www.twitter.com" target="_blank" class="me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin-in fa-lg"></i></a>
+                    </p>
+                </div>
+                <div class="col-md-2 mb-3">
+                    <h6 class="fw-bold">Company</h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item mb-2"><a href="about.html" class="nav-link p-0">About Us</a></li>
+                        <li class="nav-item mb-2"><a href="contact.html" class="nav-link p-0">Contact</a></li>
+                        <li class="nav-item mb-2"><a href="pricing.html" class="nav-link p-0">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-3">
+                    <h6 class="fw-bold">Support</h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item mb-2"><a href="help.html" class="nav-link p-0">Help Center</a></li>
+                        <li class="nav-item mb-2"><a href="terms.html" class="nav-link p-0">Terms of Service</a></li>
+                        <li class="nav-item mb-2"><a href="privacy.html" class="nav-link p-0">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h6 class="fw-bold">Stay Updated</h6>
+                    <p>Subscribe to our newsletter for the latest farming tech news.</p>
+                    <form onsubmit="event.preventDefault(); alert('Subscribed!');">
+                        <div class="d-flex w-100 gap-2">
+                            <input id="newsletter1" type="text" class="form-control" placeholder="Email address">
+                            <button class="btn btn-cta-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="border-top pt-3 mt-3 text-center text-muted">
+                &copy; 2025 AgriTrack Farm Management, LLC. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

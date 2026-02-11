@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Plans | AgriTrack Farm Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --agri-green: #38761d;
+            --agri-dark-green: #274e13;
+            --agri-brown: #664e2a;
+            --agri-yellow: #f1c232;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; }
+        
+        /* Navigation Bar Styling */
+        .navbar {
+            background-color: var(--agri-dark-green) !important;
+        }
+        .btn-cta-primary {
+            background-color: var(--agri-yellow);
+            border-color: var(--agri-yellow);
+            color: var(--agri-dark-green);
+            font-weight: bold;
+        }
+        .btn-cta-primary:hover {
+            background-color: #ffd966;
+            border-color: #ffd966;
+        }
+
+        /* Pricing Card Styling */
+        .pricing-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        .header-basic { background-color: #e6e6e6; }
+        .header-pro { 
+            background-color: var(--agri-green); 
+            color: white;
+            border-bottom: 5px solid var(--agri-yellow);
+        }
+        .header-enterprise { background-color: #f0f0f0; }
+
+        .list-unstyled li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        .list-unstyled li:last-child {
+            border-bottom: none;
+        }
+        .highlight-feature {
+            background-color: #e6f7d2; /* Light green background for key features */
+            padding: 5px 0;
+        }
+        
+        /* Footer Styling (UNIFIED WITH HOMEPAGE) */
+        footer {
+            background-color: var(--agri-dark-green);
+            color: white; 
+        }
+        /* Target all links inside the footer to ensure correct color */
+        footer a {
+            color: #d9e8c4 !important; /* Light, subtle green for links */
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: white !important; /* White on hover for contrast */
+        }
+        footer .text-muted {
+             color: #a0a0a0 !important; /* Soft white/gray for muted text */
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="home.html">AgriTrack</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="features.html">Features</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="pricing.html">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex">
+                    <a href="login.html" class="btn btn-outline-light me-2"><i class="fas fa-sign-in-alt me-1"></i> Login</a>
+                    <a href="signup.html" class="btn btn-cta-primary"><i class="fas fa-user-plus me-1"></i> Signup</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="container py-5 text-center">
+        <h1 class="fw-bold" style="color: var(--agri-dark-green);">Simple, Transparent Pricing.</h1>
+        <p class="lead text-muted mb-4">Find the perfect plan for your farm size and management complexity.</p>
+        
+        <div class="d-flex justify-content-center align-items-center mb-5">
+            <span class="me-3 fw-bold">Billed Monthly</span>
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="billingSwitch" checked>
+                <label class="form-check-label" for="billingSwitch" style="color: var(--agri-green);">Save 20% Annually</label>
+            </div>
+            <span class="ms-3 fw-bold">Billed Annually</span>
+        </div>
+    </header>
+
+    <section class="container mb-5">
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            
+            <div class="col">
+                <div class="pricing-card text-center h-100">
+                    <div class="header-basic py-4">
+                        <h4 class="fw-bold text-dark">Basic Plan</h4>
+                        <p class="mb-0 text-muted">Ideal for small-scale farms (under 50 acres).</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="my-3">
+                            <h1 class="display-4 fw-bold text-dark">$49</h1>
+                            <span class="text-muted">/ month, billed annually</span>
+                        </div>
+                        <a href="signup.html?plan=basic" class="btn btn-outline-success w-100 mb-4">Start 14-Day Free Trial</a>
+                        
+                        <ul class="list-unstyled text-start mx-auto" style="max-width: 250px;">
+                            <li><i class="fas fa-check-circle me-2 text-success"></i> **100 Acres** Maximum</li>
+                            <li><i class="fas fa-check-circle me-2 text-success"></i> Basic Crop Planning</li>
+                            <li><i class="fas fa-check-circle me-2 text-success"></i> Equipment Logging</li>
+                            <li><i class="fas fa-check-circle me-2 text-success"></i> Basic Financial Tracking</li>
+                            <li class="text-muted"><i class="fas fa-times-circle me-2 text-danger"></i> Livestock Management</li>
+                            <li class="text-muted"><i class="fas fa-times-circle me-2 text-danger"></i> Satellite Imagery Integration</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="pricing-card text-center h-100 shadow-lg border-2 border-primary">
+                    <div class="header-pro py-4">
+                        <h4 class="fw-bold">Professional Plan</h4>
+                        <p class="mb-0">Best for commercial operations (50–500 acres).</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="my-3">
+                            <h1 class="display-4 fw-bold" style="color: var(--agri-green);">$99</h1>
+                            <span class="text-muted">/ month, billed annually</span>
+                        </div>
+                        <a href="signup.html?plan=pro" class="btn btn-cta-primary w-100 mb-4 btn-lg">Choose Pro Plan</a>
+                        
+                        <ul class="list-unstyled text-start mx-auto" style="max-width: 250px;">
+                            <li class="highlight-feature"><i class="fas fa-check-circle me-2 text-success"></i> **500 Acres** Maximum</li>
+                            <li><i class="fas fa-check-circle me-2 text-success"></i> Advanced Crop & Field Management</li>
+                            <li class="highlight-feature"><i class="fas fa-check-circle me-2 text-success"></i> Full **Livestock** Management</li>
+                            <li class="highlight-feature"><i class="fas fa-check-circle me-2 text-success"></i> **Satellite Imagery** Integration</li>
+                            <li><i class="fas fa-check-circle me-2 text-success"></i> Detailed Profitability Reports</li>
+                            <li><i class="fas fa-check-circle me-2 text-success"></i> Unlimited Staff Access</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="pricing-card text-center h-100">
+                    <div class="header-enterprise py-4">
+                        <h4 class="fw-bold text-dark">Enterprise</h4>
+                        <p class="mb-0 text-muted">For multi-farm operations (500+ acres).</p>
+                    </div>
+                    <div class="card-body p-4">
+                         <div class="my-3">
+                            <h1 class="display-4 fw-bold text-dark">Custom</h1>
+                            <span class="text-muted">Tailored features and support</span>
+                        </div>
+                        <a href="contact.html" class="btn btn-outline-dark w-100 mb-4">Contact Sales</a>
+                        
+                        <ul class="list-unstyled text-start mx-auto" style="max-width: 250px;">
+                            <li><i class="fas fa-check-circle me-2 text-success"></i> **Unlimited** Acres & Users</li>
+                            <li><i class="fas fa-check-circle me-2 text-success"></i> All Professional Features</li>
+                            <li><i class="fas fa-check-circle me-2 text-success"></i> API Access & Custom Integrations</li>
+                            <li><i class="fas fa-check-circle me-2 text-success"></i> Dedicated Account Manager</li>
+                            <li><i class="fas fa-check-circle me-2 text-success"></i> On-Site Training</li>
+                            <li><i class="fas fa-check-circle me-2 text-success"></i> Advanced Security & Compliance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <h2 class="text-center mb-4 fw-bold" style="color: var(--agri-dark-green);">Frequently Asked Questions</h2>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="accordion" id="faqAccordion">
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                Is there a limit on the number of staff users?
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                The **Basic Plan** is limited to 3 users. The **Professional** and **Enterprise** plans both offer **unlimited staff access**, allowing your whole team to log tasks and track data efficiently.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                What happens when my farm grows past the acreage limit?
+                            </button>
+                        </label>
+                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                If your farm grows beyond the limit of your current plan (e.g., above 500 acres on Pro), you will be prompted to upgrade to the next tier or contact our sales team for an Enterprise solution tailored to your size.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                Do you offer a free trial?
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes! All plans start with a **14-day free trial**. No credit card is required to begin. This allows you to fully test the features before committing.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold">AgriTrack</h5>
+                    <p>The intelligent farm management platform built for modern agriculture.</p>
+                    <p>
+                        <a href="https://www.facebook.com" target="_blank" class="me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="https://www.twitter.com" target="_blank" class="me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin-in fa-lg"></i></a>
+                    </p>
+                </div>
+                <div class="col-md-2 mb-3">
+                    <h6 class="fw-bold">Company</h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item mb-2"><a href="about.html" class="nav-link p-0">About Us</a></li>
+                        <li class="nav-item mb-2"><a href="contact.html" class="nav-link p-0">Contact</a></li>
+                        <li class="nav-item mb-2"><a href="pricing.html" class="nav-link p-0">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-3">
+                    <h6 class="fw-bold">Support</h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item mb-2"><a href="help.html" class="nav-link p-0">Help Center</a></li>
+                        <li class="nav-item mb-2"><a href="terms.html" class="nav-link p-0">Terms of Service</a></li>
+                        <li class="nav-item mb-2"><a href="privacy.html" class="nav-link p-0">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h6 class="fw-bold">Stay Updated</h6>
+                    <p>Subscribe to our newsletter for the latest farming tech news.</p>
+                    <form onsubmit="event.preventDefault(); alert('Subscribed!');">
+                        <div class="d-flex w-100 gap-2">
+                            <input id="newsletter1" type="text" class="form-control" placeholder="Email address">
+                            <button class="btn btn-cta-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="border-top pt-3 mt-3 text-center text-muted">
+                &copy; 2025 AgriTrack Farm Management, LLC. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        // JS to simulate the annual/monthly toggle (optional)
+        document.getElementById('billingSwitch').addEventListener('change', function() {
+            const monthlyPrice = { basic: 60, pro: 125 }; // Higher monthly rate
+            const annualPrice = { basic: 49, pro: 99 }; // Discounted annual rate
+
+            const isAnnual = this.checked;
+            const basicPrice = document.querySelector('.pricing-card:nth-child(1) .display-4');
+            const proPrice = document.querySelector('.pricing-card:nth-child(2) .display-4');
+            const priceText = document.querySelectorAll('.pricing-card .text-muted')[1];
+            
+            if (isAnnual) {
+                basicPrice.textContent = `$${annualPrice.basic}`;
+                proPrice.textContent = `$${annualPrice.pro}`;
+                priceText.textContent = '/ month, billed annually';
+                document.querySelector('.form-check-label').textContent = 'Save 20% Annually';
+            } else {
+                basicPrice.textContent = `$${monthlyPrice.basic}`;
+                proPrice.textContent = `$${monthlyPrice.pro}`;
+                priceText.textContent = '/ month';
+                document.querySelector('.form-check-label').textContent = 'Billed Monthly';
+            }
+        });
+    </script>
+</body>
+</html>

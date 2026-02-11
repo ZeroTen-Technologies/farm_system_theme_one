@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AgriTrack Farm Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --agri-green: #38761d;
+            --agri-dark-green: #274e13;
+            --agri-brown: #664e2a;
+            --agri-yellow: #f1c232;
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            /* Subtle green background for brand continuity */
+            background-color: #f3fcf2; 
+        }
+        
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            max-width: 450px;
+            width: 100%;
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            background-color: white;
+            border-top: 5px solid var(--agri-green);
+        }
+
+        .btn-agri-login {
+            background-color: var(--agri-dark-green);
+            border-color: var(--agri-dark-green);
+            color: white;
+            font-weight: bold;
+        }
+        .btn-agri-login:hover {
+            background-color: var(--agri-green);
+            border-color: var(--agri-green);
+            color: white;
+        }
+
+        .logo-text {
+            color: var(--agri-dark-green);
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card text-center">
+            
+            <h1 class="logo-text mb-4">AgriTrack</h1>
+            <p class="lead mb-4 text-muted">Sign in to your Farm Management Dashboard.</p>
+
+            <form onsubmit="event.preventDefault(); alert('Attempting to log in...'); window.location.href='dashboard.html';">
+                
+                <div class="form-floating mb-3">
+                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com" required>
+                    <label for="floatingInput">Email address</label>
+                </div>
+                
+                <div class="form-floating mb-4">
+                    <input type="password" class="form-control" id="floatingPassword" placeholder="Password" required>
+                    <label for="floatingPassword">Password</label>
+                </div>
+
+                <button type="submit" class="btn btn-agri-login btn-lg w-100 mb-3">
+                    <i class="fas fa-sign-in-alt me-2"></i> Login to Dashboard
+                </button>
+            </form>
+
+            <hr>
+
+            <div class="d-flex justify-content-between align-items-center mt-3 small">
+                <a href="forgot_password.html" class="text-muted text-decoration-none">Forgot Password?</a>
+                <span>
+                    New to AgriTrack? <a href="signup.html" class="fw-bold" style="color: var(--agri-green);">Sign Up Here</a>
+                </span>
+            </div>
+            
+            <p class="text-muted small mt-4">
+                <i class="fas fa-lock me-1"></i> Your data is protected by industry-leading security protocols.
+            </p>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

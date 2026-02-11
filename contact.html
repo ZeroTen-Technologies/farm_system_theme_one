@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | AgriTrack Farm Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --agri-green: #38761d;
+            --agri-dark-green: #274e13;
+            --agri-brown: #664e2a;
+            --agri-yellow: #f1c232;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; }
+        
+        /* Navigation Bar Styling */
+        .navbar {
+            background-color: var(--agri-dark-green) !important;
+        }
+        .btn-cta-primary {
+            background-color: var(--agri-yellow);
+            border-color: var(--agri-yellow);
+            color: var(--agri-dark-green);
+            font-weight: bold;
+        }
+        .btn-cta-primary:hover {
+            background-color: #ffd966;
+            border-color: #ffd966;
+        }
+
+        /* Contact Section Styling */
+        .contact-card {
+            border-top: 4px solid var(--agri-green);
+            transition: transform 0.3s;
+        }
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        .map-placeholder {
+            height: 400px;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+        }
+        
+        /* Footer Styling (UNIFIED) */
+        footer {
+            background-color: var(--agri-dark-green);
+            color: white; 
+        }
+        footer a {
+            color: #d9e8c4 !important; 
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: white !important; 
+        }
+        footer .text-muted {
+             color: #a0a0a0 !important; 
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="home.html">AgriTrack</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="features.html">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex">
+                    <a href="login.html" class="btn btn-outline-light me-2"><i class="fas fa-sign-in-alt me-1"></i> Login</a>
+                    <a href="signup.html" class="btn btn-cta-primary"><i class="fas fa-user-plus me-1"></i> Signup</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-light py-5 text-center">
+        <div class="container">
+            <h1 class="fw-bold display-4" style="color: var(--agri-dark-green);"><i class="fas fa-headset me-2"></i> Get In Touch</h1>
+            <p class="lead text-dark">We're here to answer your questions about features, pricing, and how AgriTrack can work for your farm.</p>
+        </div>
+    </header>
+
+    <main class="container py-5">
+        <div class="row g-5">
+            
+            <div class="col-lg-6">
+                <h2 class="fw-bold mb-4" style="color: var(--agri-green);">Send Us a Message</h2>
+                <form onsubmit="event.preventDefault(); alert('Thank you for your inquiry! We will get back to you within 24 hours.'); this.reset();">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="email" required>
+                    </div>
+                     <div class="mb-3">
+                        <label for="subject" class="form-label">Subject / Inquiry Type</label>
+                        <select class="form-select" id="subject" required>
+                            <option value="">Select an option...</option>
+                            <option value="Sales">Sales Inquiry / Demo Request</option>
+                            <option value="Support">Technical Support</option>
+                            <option value="General">General Question</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label for="message" class="form-label">Your Message</label>
+                        <textarea class="form-control" id="message" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-lg w-100">Submit Inquiry</button>
+                </form>
+            </div>
+
+            <div class="col-lg-6">
+                <h2 class="fw-bold mb-4" style="color: var(--agri-dark-green);">Contact Information</h2>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div class="card p-3 contact-card h-100">
+                            <i class="fas fa-phone-alt fa-2x mb-2" style="color: var(--agri-green);"></i>
+                            <h5 class="fw-bold">Phone Support</h5>
+                            <p class="mb-0 text-muted">Call us during business hours (9 AM - 5 PM EST).</p>
+                            <a href="tel:+15551234567" class="fw-bold" style="color: var(--agri-green);">+1 (555) 123-4567</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card p-3 contact-card h-100">
+                            <i class="fas fa-envelope fa-2x mb-2" style="color: var(--agri-green);"></i>
+                            <h5 class="fw-bold">Email</h5>
+                            <p class="mb-0 text-muted">For non-urgent inquiries and general information.</p>
+                            <a href="mailto:info@agritrack.com" class="fw-bold" style="color: var(--agri-green);">info@agritrack.com</a>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="fw-bold mb-3 mt-4" style="color: var(--agri-dark-green);">Our Office</h2>
+                <div class="map-placeholder shadow-sm">
+                    <i class="fas fa-map-marked-alt fa-3x me-2"></i> 
+
+[Image of a physical map showing a farm location]
+
+                </div>
+                <address class="mt-3 text-muted">
+                    AgriTrack Headquarters<br>
+                    100 Farmstead Drive, Suite 200<br>
+                    AgriTown, USA 12345
+                </address>
+                
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold">AgriTrack</h5>
+                    <p>The intelligent farm management platform built for modern agriculture.</p>
+                    <p>
+                        <a href="https://www.facebook.com" target="_blank" class="me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="https://www.twitter.com" target="_blank" class="me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin-in fa-lg"></i></a>
+                    </p>
+                </div>
+                <div class="col-md-2 mb-3">
+                    <h6 class="fw-bold">Company</h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item mb-2"><a href="about.html" class="nav-link p-0">About Us</a></li>
+                        <li class="nav-item mb-2"><a href="contact.html" class="nav-link p-0">Contact</a></li>
+                        <li class="nav-item mb-2"><a href="pricing.html" class="nav-link p-0">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-3">
+                    <h6 class="fw-bold">Support</h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item mb-2"><a href="help.html" class="nav-link p-0">Help Center</a></li>
+                        <li class="nav-item mb-2"><a href="terms.html" class="nav-link p-0">Terms of Service</a></li>
+                        <li class="nav-item mb-2"><a href="privacy.html" class="nav-link p-0">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h6 class="fw-bold">Stay Updated</h6>
+                    <p>Subscribe to our newsletter for the latest farming tech news.</p>
+                    <form onsubmit="event.preventDefault(); alert('Subscribed!');">
+                        <div class="d-flex w-100 gap-2">
+                            <input id="newsletter1" type="text" class="form-control" placeholder="Email address">
+                            <button class="btn btn-cta-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="border-top pt-3 mt-3 text-center text-muted">
+                &copy; 2025 AgriTrack Farm Management, LLC. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

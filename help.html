@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center | AgriTrack Farm Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --agri-green: #38761d;
+            --agri-dark-green: #274e13;
+            --agri-brown: #664e2a;
+            --agri-yellow: #f1c232;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; }
+        
+        /* Navigation Bar Styling */
+        .navbar {
+            background-color: var(--agri-dark-green) !important;
+        }
+        .btn-cta-primary {
+            background-color: var(--agri-yellow);
+            border-color: var(--agri-yellow);
+            color: var(--agri-dark-green);
+            font-weight: bold;
+        }
+        .btn-cta-primary:hover {
+            background-color: #ffd966;
+            border-color: #ffd966;
+            color: var(--agri-dark-green);
+        }
+
+        /* Help Center Specifics */
+        .search-bar-help {
+            padding: 40px 0;
+            background-color: var(--agri-green);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        .help-topic-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer; /* Indicate it's clickable */
+        }
+        .help-topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border-bottom: 3px solid var(--agri-yellow);
+        }
+        .help-topic-icon {
+            color: var(--agri-dark-green);
+        }
+        
+        /* Modal Carousel Styling for Clarity */
+        .carousel-item {
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+        .carousel-step-number {
+            display: inline-block;
+            background-color: var(--agri-yellow);
+            color: var(--agri-dark-green);
+            padding: 5px 12px;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        /* Footer Styling (UNIFIED) */
+        footer {
+            background-color: var(--agri-dark-green);
+            color: white; 
+        }
+        footer a {
+            color: #d9e8c4 !important; 
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: white !important; 
+        }
+        footer .text-muted {
+             color: #a0a0a0 !important; 
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="home.html">AgriTrack</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="features.html">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex">
+                    <a href="login.html" class="btn btn-outline-light me-2"><i class="fas fa-sign-in-alt me-1"></i> Login</a>
+                    <a href="signup.html" class="btn btn-cta-primary"><i class="fas fa-user-plus me-1"></i> Signup</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="container pt-5">
+        <div class="search-bar-help text-center">
+            <h1 class="fw-bold display-5 mb-3"><i class="fas fa-life-ring me-2"></i> How can we help you today?</h1>
+            <p class="lead mb-4">Search our guides and documentation, or browse popular topics below.</p>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <form onsubmit="event.preventDefault(); alert('Searching for: ' + document.getElementById('helpSearch').value);">
+                        <div class="input-group input-group-lg">
+                            <input type="text" id="helpSearch" class="form-control" placeholder="E.g., How to map a field? or Where is the equipment log?">
+                            <button class="btn btn-cta-primary" type="submit"><i class="fas fa-search"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container py-4">
+        
+        <h2 class="fw-bold text-center mb-4" style="color: var(--agri-dark-green);">Quick Links & Topics</h2>
+        <div class="row g-4 mb-5 text-center">
+            
+            <div class="col-md-4">
+                <div class="card p-4 help-topic-card h-100 text-decoration-none text-dark" data-bs-toggle="modal" data-bs-target="#gettingStartedModal">
+                    <i class="fas fa-tachometer-alt fa-3x mb-3 help-topic-icon"></i>
+                    <h5 class="fw-bold">Getting Started</h5>
+                    <p class="text-muted small mb-0">First steps, setup, and dashboard orientation.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                 <div class="card p-4 help-topic-card h-100 text-decoration-none text-dark" data-bs-toggle="modal" data-bs-target="#billingModal">
+                    <i class="fas fa-credit-card fa-3x mb-3 help-topic-icon"></i>
+                    <h5 class="fw-bold">Billing & Accounts</h5>
+                    <p class="text-muted small mb-0">Subscription changes, invoices, and user management.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <a href="#contact-support" class="card p-4 help-topic-card h-100 text-decoration-none text-dark">
+                    <i class="fas fa-bug fa-3x mb-3 help-topic-icon"></i>
+                    <h5 class="fw-bold">Technical Support</h5>
+                    <p class="text-muted small mb-0">Troubleshooting, error reporting, and integration help.</p>
+                </a>
+            </div>
+        </div>
+
+        <hr>
+
+        <section id="dashboard-guide" class="py-4">
+            <h2 class="fw-bold mb-4" style="color: var(--agri-dark-green);">Dashboard & Module Guides</h2>
+            <div class="accordion" id="guideAccordion">
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            How do I add my first field and crop?
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#guideAccordion">
+                        <div class="accordion-body text-muted">
+                            1. Navigate to the **"Fields & Crops"** module from the main dashboard.<br>
+                            2. Click the **"+ Add New Field"** button.<br>
+                            3. Use the mapping tool to draw your boundaries or upload a KML/Shapefile.<br>
+                            4. Once saved, select the field and click **"Plan Crop"** to assign a crop type and season.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            Where can I track equipment maintenance costs?
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#guideAccordion">
+                        <div class="accordion-body text-muted">
+                            Go to the **"Equipment & Inventory"** module. Select the specific piece of equipment (e.g., John Deere 8400R). In the asset's detailed view, you will find the **"Maintenance Log"** tab where you can add service entries, notes, and associated costs, which feeds directly into your Financial Reports.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="contact-support" class="py-4 text-center">
+            <h2 class="fw-bold mb-3" style="color: var(--agri-dark-green);">Need personalized assistance?</h2>
+            <p class="lead mb-4">Our dedicated support team is ready to help your farm succeed.</p>
+            <a href="contact.html" class="btn btn-success btn-lg me-3"><i class="fas fa-envelope me-2"></i> Contact Support Team</a>
+            <a href="tel:+15551234567" class="btn btn-outline-secondary btn-lg"><i class="fas fa-phone-alt me-2"></i> Call Us (Business Hours)</a>
+        </section>
+
+    </main>
+
+    <footer class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold">AgriTrack</h5>
+                    <p>The intelligent farm management platform built for modern agriculture.</p>
+                    <p>
+                        <a href="https://www.facebook.com" target="_blank" class="me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="https://www.twitter.com" target="_blank" class="me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin-in fa-lg"></i></a>
+                    </p>
+                </div>
+                <div class="col-md-2 mb-3">
+                    <h6 class="fw-bold">Company</h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item mb-2"><a href="about.html" class="nav-link p-0">About Us</a></li>
+                        <li class="nav-item mb-2"><a href="contact.html" class="nav-link p-0">Contact</a></li>
+                        <li class="nav-item mb-2"><a href="pricing.html" class="nav-link p-0">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-3">
+                    <h6 class="fw-bold">Support</h6>
+                    <ul class="nav flex-column">
+                        <li class="nav-item mb-2"><a href="help.html" class="nav-link p-0">Help Center</a></li>
+                        <li class="nav-item mb-2"><a href="terms.html" class="nav-link p-0">Terms of Service</a></li>
+                        <li class="nav-item mb-2"><a href="privacy.html" class="nav-link p-0">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h6 class="fw-bold">Stay Updated</h6>
+                    <p>Subscribe to our newsletter for the latest farming tech news.</p>
+                    <form onsubmit="event.preventDefault(); alert('Subscribed!');">
+                        <div class="d-flex w-100 gap-2">
+                            <input id="newsletter1" type="text" class="form-control" placeholder="Email address">
+                            <button class="btn btn-cta-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="border-top pt-3 mt-3 text-center text-muted">
+                &copy; 2025 AgriTrack Farm Management, LLC. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="gettingStartedModal" tabindex="-1" aria-labelledby="gettingStartedModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="gettingStartedModalLabel"><i class="fas fa-map-marker-alt me-2"></i> Getting Started: Your First Steps</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div id="gettingStartedCarousel" class="carousel slide" data-bs-interval="false">
+                        <div class="carousel-inner">
+                            
+                            <div class="carousel-item active">
+                                <div class="p-4">
+                                    <h3 class="mb-3"><span class="carousel-step-number">1</span> Welcome to AgriTrack!</h3>
+                                    <p class="lead">The fastest way to get started is to **map your farm**. This foundation allows all other modules to function accurately.</p>
+                                    <p class="text-muted">You will be guided through three essential steps: mapping, adding equipment, and setting up initial finances.</p>
+                                    
+                                </div>
+                            </div>
+                            
+                            <div class="carousel-item">
+                                <div class="p-4">
+                                    <h3 class="mb-3"><span class="carousel-step-number">2</span> Define Your Fields</h3>
+                                    <p>Go to the **Fields** module. Use the 'Draw Field' tool to outline your boundaries, or upload a geospatial file (KML/Shapefile) for larger farms. Naming your fields clearly is vital for reporting!</p>
+                                    <p class="text-muted">**Tip:** Accuracy is important! Take your time to ensure precise boundaries to get correct acreage metrics.</p>
+                                </div>
+                            </div>
+
+                            <div class="carousel-item">
+                                <div class="p-4">
+                                    <h3 class="mb-3"><span class="carousel-step-number">3</span> Log Your Assets</h3>
+                                    <p>Visit the **Equipment** module. Add your primary tractors, planters, and harvesters. Input details like purchase date, initial mileage/hours, and scheduled maintenance intervals.</p>
+                                    <p class="text-muted">This step enables automatic maintenance alerts and accurate cost attribution later.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="carousel-item">
+                                <div class="p-4">
+                                    <h3 class="mb-3"><span class="carousel-step-number">4</span> Finalizing Setup</h3>
+                                    <p>Once your fields and equipment are logged, you are ready to use the **Crop Planning** and **Financial Tracking** modules. You can find detailed guides on those pages!</p>
+                                    <a href="features.html" class="btn btn-success mt-2">Explore All Features</a>
+                                </div>
+                            </div>
+
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#gettingStartedCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#gettingStartedCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="billingModal" tabindex="-1" aria-labelledby="billingModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: var(--agri-brown); color: white;">
+                    <h5 class="modal-title" id="billingModalLabel"><i class="fas fa-credit-card me-2"></i> Billing & Accounts Management</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div id="billingCarousel" class="carousel slide" data-bs-interval="false">
+                        <div class="carousel-inner">
+                            
+                            <div class="carousel-item active">
+                                <div class="p-4">
+                                    <h3 class="mb-3"><span class="carousel-step-number">1</span> Manage Subscription</h3>
+                                    <p>Your subscription is managed under **Settings > Billing & Plan**. Here, you can view your current plan details (Basic, Pro, or Enterprise) and change between monthly and annual billing cycles.</p>
+                                    <p class="text-muted">If downgrading, changes take effect at the end of your current paid period.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="carousel-item">
+                                <div class="p-4">
+                                    <h3 class="mb-3"><span class="carousel-step-number">2</span> Accessing Invoices</h3>
+                                    <p>All past invoices are located in the **Settings > Billing History** tab. You can download PDF copies of any past payment instantly for your accounting needs.</p>
+                                    <p class="text-muted">Invoices are automatically emailed to the account holder on the billing date.</p>
+                                </div>
+                            </div>
+
+                            <div class="carousel-item">
+                                <div class="p-4">
+                                    <h3 class="mb-3"><span class="carousel-step-number">3</span> Adding Staff</h3>
+                                    <p>For Professional/Enterprise plans, go to **Settings > User Management**. You can invite staff members via email and assign them role-based permissions (e.g., View Only, Task Manager, or Financial Admin).</p>
+                                    <p class="text-muted">User limits apply to the Basic plan. Upgrade to Pro for unlimited staff access.</p>
+                                </div>
+                            </div>
+                            
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#billingCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#billingCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
